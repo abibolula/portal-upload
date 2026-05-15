@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Upload Data Sekolah</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS VARIABLES & RESET
+    ============================================= */
+    :root {
+      --blue-deep:    #1a3c6e;
+      --blue-main:    #1e6fd9;
+      --blue-mid:     #2d87f0;
+      --blue-light:   #5badf5;
+      --blue-soft:    #dbeeff;
+      --white:        #ffffff;
+      --off-white:    #f5f8ff;
+      --gray-light:   #e8eef8;
+      --gray-text:    #6b7a99;
+      --text-dark:    #1a2744;
+
+      --gradient-hero: linear-gradient(135deg, #1a3c6e 0%, #1e6fd9 55%, #2d87f0 100%);
+      --gradient-card: linear-gradient(145deg, #ffffff 0%, #f5f8ff 100%);
+      --gradient-btn:  linear-gradient(135deg, #1e6fd9 0%, #2d87f0 100%);
+
+      --shadow-card:  0 4px 24px rgba(30, 111, 217, 0.10);
+      --shadow-hover: 0 12px 40px rgba(30, 111, 217, 0.22);
+      --shadow-btn:   0 4px 16px rgba(30, 111, 217, 0.35);
+
+      --radius-card: 20px;
+      --radius-btn:  14px;
+
+      --transition: 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --transition-smooth: 0.22s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       BACKGROUND DECORATION
+    ============================================= */
+    .bg-decor {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 340px;
+      background: var(--gradient-hero);
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Decorative blobs on the hero bg */
+    .bg-decor::before {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      top: -80px; right: -60px;
+    }
+
+    .bg-decor::after {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      bottom: -60px; left: 30px;
+    }
+
+    /* =============================================
+       WRAPPER
+    ============================================= */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 16px 100px;
+    }
+
+    /* =============================================
+       HEADER
+    ============================================= */
+    header {
+      text-align: center;
+      padding: 48px 16px 36px;
+      color: var(--white);
+    }
+
+    /* School icon badge */
+    .school-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 76px; height: 76px;
+      background: rgba(255,255,255,0.18);
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-radius: 22px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
+      animation: badgePop 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .school-badge svg {
+      width: 40px; height: 40px;
+      fill: white;
+    }
+
+    @keyframes badgePop {
+      from { transform: scale(0.6); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+      animation: fadeSlideDown 0.5s 0.15s ease both;
+    }
+
+    header p.subtitle {
+      font-size: 0.82rem;
+      font-weight: 400;
+      opacity: 0.82;
+      margin-top: 7px;
+      line-height: 1.5;
+      animation: fadeSlideDown 0.5s 0.25s ease both;
+    }
+
+    @keyframes fadeSlideDown {
+      from { transform: translateY(-12px); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+
+    /* =============================================
+       SECTION LABEL
+    ============================================= */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      margin-bottom: 14px;
+      padding-left: 4px;
+      animation: fadeIn 0.5s 0.35s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* =============================================
+       CARD GRID
+    ============================================= */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =============================================
+       UPLOAD CARD
+    ============================================= */
+    .upload-card {
+      background: var(--gradient-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1.5px solid rgba(30, 111, 217, 0.08);
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition-smooth);
+
+      /* Staggered entrance */
+      opacity: 0;
+      animation: cardEntrance 0.5s ease forwards;
+    }
+
+    /* Stagger delays via nth-child */
+    .upload-card:nth-child(1) { animation-delay: 0.30s; }
+    .upload-card:nth-child(2) { animation-delay: 0.38s; }
+    .upload-card:nth-child(3) { animation-delay: 0.46s; }
+    .upload-card:nth-child(4) { animation-delay: 0.54s; }
+    .upload-card:nth-child(5) { animation-delay: 0.62s; }
+
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle shine sweep on hover */
+    .upload-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -75%;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .upload-card:hover::before {
+      left: 130%;
+    }
+
+    .upload-card:hover {
+      transform: translateY(-3px) scale(1.012);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(30, 111, 217, 0.22);
+    }
+
+    .upload-card:active {
+      transform: scale(0.97);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Icon bubble */
+    .card-icon {
+      flex-shrink: 0;
+      width: 54px; height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-icon svg {
+      width: 26px; height: 26px;
+    }
+
+    /* Icon color themes */
+    .icon-blue    { background: #dbeeff; }
+    .icon-teal    { background: #d6f5f0; }
+    .icon-violet  { background: #e8e0ff; }
+    .icon-orange  { background: #fff0db; }
+    .icon-green   { background: #d8f5e3; }
+
+    .icon-blue   svg { stroke: #1e6fd9; }
+    .icon-teal   svg { stroke: #0fa88a; }
+    .icon-violet svg { stroke: #6c3ff5; }
+    .icon-orange svg { stroke: #e07a00; }
+    .icon-green  svg { stroke: #1aaa5b; }
+
+    /* Card text */
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-dark);
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      color: var(--gray-text);
+      margin-top: 3px;
+      font-weight: 400;
+    }
+
+    /* Arrow icon */
+    .card-arrow {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-smooth), transform var(--transition);
+    }
+
+    .card-arrow svg {
+      width: 16px; height: 16px;
+      stroke: var(--blue-main);
+    }
+
+    .upload-card:hover .card-arrow {
+      background: var(--gradient-btn);
+      transform: translateX(3px);
+    }
+
+    .upload-card:hover .card-arrow svg {
+      stroke: white;
+    }
+
+    /* =============================================
+       LOADING OVERLAY (per card)
+    ============================================= */
+    .card-loading {
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.82);
+      border-radius: var(--radius-card);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .card-loading.active {
+      display: flex;
+    }
+
+    .spinner {
+      width: 28px; height: 28px;
+      border: 3px solid var(--blue-soft);
+      border-top-color: var(--blue-main);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =============================================
+       INFO BANNER
+    ============================================= */
+    .info-banner {
+      margin-top: 24px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #dbeeff 0%, #e8f4ff 100%);
+      border-radius: 14px;
+      border-left: 4px solid var(--blue-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: fadeIn 0.5s 0.75s ease both;
+      opacity: 0;
+    }
+
+    .info-banner svg {
+      width: 18px; height: 18px;
+      stroke: var(--blue-main);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .info-banner p {
+      font-size: 0.75rem;
+      color: var(--blue-deep);
+      line-height: 1.5;
+    }
+
+    .info-banner strong {
+      font-weight: 600;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      text-align: center;
+      padding: 32px 16px 16px;
+      font-size: 0.72rem;
+      color: var(--gray-text);
+      animation: fadeIn 0.5s 0.85s ease both;
+      opacity: 0;
+    }
+
+    footer span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer svg {
+      width: 14px; height: 14px;
+      fill: #e25555;
+    }
+
+    /* =============================================
+       RESPONSIVE TWEAKS (larger screens)
+    ============================================= */
+    @media (min-width: 520px) {
+      header h1 { font-size: 1.65rem; }
+      .wrapper { padding: 0 24px 100px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       BACKGROUND HERO DECORATION
+  ============================================================ -->
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       MAIN WRAPPER
+  ============================================================ -->
+  <div class="wrapper">
+
+    <!-- HEADER -->
+    <header>
+      <div class="school-badge" aria-hidden="true">
+        <!-- School building icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 21V9l9-6 9 6v12H3z"/>
+          <path d="M9 21v-6h6v6" fill="rgba(255,255,255,0.25)"/>
+          <path d="M12 3v4M8 7h8" stroke="rgba(255,255,255,0.6)" stroke-width="0.5" fill="none"/>
+        </svg>
+      </div>
+      <h1>Portal Upload Data Sekolah</h1>
+      <p class="subtitle">Silakan pilih jenis data yang ingin Anda upload</p>
+    </header>
+
+    <!-- SECTION LABEL -->
+    <p class="section-label">Menu Upload</p>
+
+    <!-- ============================================================
+         CARD GRID — 5 upload categories
+    ============================================================ -->
+    <div class="card-grid" role="list">
+
+      <!-- 1. Data Profil Sekolah -->
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSfg9G3UvtwbkZzyTvV6mvQ6gHd6pzGEA4HfkKLd7A_Vhvd4OQ/viewform?usp=dialog"
+        class="upload-card"
+        role="listitem"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="handleCardClick(event, this)"
+        aria-label="Data Profil Sekolah"
+      >
+        <!-- Icon: building/school profile -->
+        <div class="card-icon icon-blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21V9l9-6 9 6v12H3z"/>
+            <rect x="9" y="14" width="6" height="7"/>
+            <path d="M9 9h.01M15 9h.01M12 9h.01"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-title">Data Profil Sekolah</p>
+          <p class="card-desc">Isi informasi identitas & profil sekolah</p>
+        </div>
+        <div class="card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </div>
+        <!-- Loading overlay -->
+        <div class="card-loading" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+      </a>
+
+      <!-- 2. Upload Foto Fasilitas -->
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSetT47Oase_IZq5xydvs2xTFMIxRMbwWmVwenHP1z3S5FzMhQ/viewform?usp=dialog"
+        class="upload-card"
+        role="listitem"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="handleCardClick(event, this)"
+        aria-label="Upload Foto Fasilitas"
+      >
+        <!-- Icon: monitor/facility -->
+        <div class="card-icon icon-teal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="13" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+            <path d="M6 9h12M6 13h6"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-title">Upload Foto Fasilitas</p>
+          <p class="card-desc">Foto ruang kelas, lab, perpustakaan, dll.</p>
+        </div>
+        <div class="card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </div>
+        <div class="card-loading" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+      </a>
+
+      <!-- 3. Upload Foto Guru -->
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSeCpTwNxyf1OcXlFbnxiuAog1Ck-wIZZaUxU51Mw8HeL2nT0A/viewform?usp=dialog"
+        class="upload-card"
+        role="listitem"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="handleCardClick(event, this)"
+        aria-label="Upload Foto Guru"
+      >
+        <!-- Icon: user/teacher -->
+        <div class="card-icon icon-violet" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            <path d="M16 3l2 2-2 2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-title">Upload Foto Guru</p>
+          <p class="card-desc">Foto profil tenaga pendidik & staff</p>
+        </div>
+        <div class="card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </div>
+        <div class="card-loading" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+      </a>
+
+      <!-- 4. Upload Foto Kegiatan Sekolah -->
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLScAbA1KzN71tPu8-yMCYNXCI0fmXFBvn9rFo6ffTvUrAYz4-A/viewform?usp=dialog"
+        class="upload-card"
+        role="listitem"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="handleCardClick(event, this)"
+        aria-label="Upload Foto Kegiatan Sekolah"
+      >
+        <!-- Icon: calendar/event -->
+        <div class="card-icon icon-orange" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 9h18"/>
+            <path d="M8 13h2v3H8z"/>
+            <path d="M14 13h2v3h-2z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-title">Upload Foto Kegiatan</p>
+          <p class="card-desc">Dokumentasi acara, ekstrakurikuler, lomba</p>
+        </div>
+        <div class="card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </div>
+        <div class="card-loading" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+      </a>
+
+      <!-- 5. Upload Foto Sekolah -->
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSd3djFoLOFpEunRTAH9ejxL6DzihsKHRI0QpAcJ55vByE26Cg/viewform?usp=dialog"
+        class="upload-card"
+        role="listitem"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="handleCardClick(event, this)"
+        aria-label="Upload Foto Sekolah"
+      >
+        <!-- Icon: camera/photo -->
+        <div class="card-icon icon-green" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-title">Upload Foto Sekolah</p>
+          <p class="card-desc">Foto gedung, lingkungan & area sekolah</p>
+        </div>
+        <div class="card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </div>
+        <div class="card-loading" aria-hidden="true">
+          <div class="spinner"></div>
+        </div>
+      </a>
+
+    </div>
+    <!-- end .card-grid -->
+
+    <!-- ============================================================
+         INFO BANNER
+    ============================================================ -->
+    <div class="info-banner" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 8v4M12 16h.01"/>
+      </svg>
+      <p>
+        <strong>Panduan:</strong> Klik salah satu menu di atas untuk membuka formulir. Pastikan Anda memiliki koneksi internet dan sudah login ke akun Google sebelum mengisi.
+      </p>
+    </div>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer>
+      <span>
+        &copy; 2026 Portal Data Sekolah &nbsp;&mdash;&nbsp; Dibuat dengan
+        <!-- Heart icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        untuk kemajuan pendidikan
+      </span>
+    </footer>
+
+  </div>
+  <!-- end .wrapper -->
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /**
+     * handleCardClick — shows a brief loading spinner before
+     * the browser follows the link (which opens in a new tab).
+     * The overlay auto-hides after 1.2s in case the tab is blocked.
+     */
+    function handleCardClick(event, card) {
+      const overlay = card.querySelector('.card-loading');
+      if (!overlay) return;
+
+      // Show spinner
+      overlay.classList.add('active');
+
+      // Hide spinner after 1.2s (link already opened in new tab)
+      setTimeout(function () {
+        overlay.classList.remove('active');
+      }, 1200);
+    }
+
+    /**
+     * Touch feedback — adds a pressed class briefly on tap
+     * for a snappy mobile feel (in addition to CSS :active).
+     */
+    document.querySelectorAll('.upload-card').forEach(function (card) {
+      card.addEventListener('touchstart', function () {
+        card.style.transform = 'scale(0.97)';
+      }, { passive: true });
+
+      card.addEventListener('touchend', function () {
+        setTimeout(function () {
+          card.style.transform = '';
+        }, 180);
+      }, { passive: true });
+    });
+  </script>
+
+</body>
+</html>
